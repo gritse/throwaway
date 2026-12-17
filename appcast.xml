@@ -10,25 +10,14 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
       <sparkle:version>7</sparkle:version>
       <sparkle:shortVersionString>0.1.3</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-      <sparkle:channel>beta</sparkle:channel>
       <sparkle:fullReleaseNotesLink>https://github.com/gritse/throwaway/releases</sparkle:fullReleaseNotesLink>
       <description sparkle:format="markdown">Two lines of **notes**:
 - the beta has a *new* thing &amp; more.</description>
-      <pubDate>Thu, 17 Dec 2026 19:33:13 +0000</pubDate>
+      <pubDate>Thu, 17 Dec 2026 19:43:33 +0000</pubDate>
       <enclosure url="https://github.com/gritse/throwaway/releases/download/v0.1.3/Zutto-0.1.3.zip" sparkle:edSignature="ozeKI8ZjZCIQESAQzsGANAAf7Q427PLLKrTV632f33l7qFVNKfF7GT5OhhM3viuomkn8Tilmpbfy61j2dkdpDw==" length="13688433" type="application/octet-stream"></enclosure>
-    </item>
-    <item>
-      <title>Zutto 0.1.2</title>
-      <link>https://github.com/gritse/throwaway/releases/tag/v0.1.2</link>
-      <sparkle:version>4</sparkle:version>
-      <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
-      <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-      <sparkle:fullReleaseNotesLink>https://github.com/gritse/throwaway/releases</sparkle:fullReleaseNotesLink>
-      <pubDate>Thu, 17 Dec 2026 19:28:10 +0000</pubDate>
-      <enclosure url="https://github.com/gritse/throwaway/releases/download/v0.1.2/Zutto-0.1.2.zip" sparkle:edSignature="YPFdUS36skQiNfQsczB7ZudZQOD3kp1Iwl3PyR2/jPggxU6YREAZXAo15I7Uhx98jn8lAl6kYIMHtFotplpyAA==" length="13643617" type="application/octet-stream"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: AmXm9jHnoE9p5fRsb/+ivn7NiKmlOirRkge5ptmviJD/W3RiirgbmVf8/z4gIpkqvP2ibG43bXq42GHO7o0FDQ==
-length: 2198
+edSignature: uGbgSCJksgQIoy3JOa8gdes4mR18JaChBvaf6b68LPKOQWMoKNaw+Ui7Z6qZGRHsJ438qjeZM+aEAuOxYRNbDg==
+length: 1394
 -->
