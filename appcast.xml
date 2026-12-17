@@ -10,13 +10,12 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
       <sparkle:version>4</sparkle:version>
       <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-      <sparkle:channel>beta</sparkle:channel>
       <sparkle:fullReleaseNotesLink>https://github.com/gritse/throwaway/releases</sparkle:fullReleaseNotesLink>
-      <pubDate>Thu, 17 Dec 2026 19:26:18 +0000</pubDate>
+      <pubDate>Thu, 17 Dec 2026 19:28:10 +0000</pubDate>
       <enclosure url="https://github.com/gritse/throwaway/releases/download/v0.1.2/Zutto-0.1.2.zip" sparkle:edSignature="YPFdUS36skQiNfQsczB7ZudZQOD3kp1Iwl3PyR2/jPggxU6YREAZXAo15I7Uhx98jn8lAl6kYIMHtFotplpyAA==" length="13643617" type="application/octet-stream"></enclosure>
     </item>
   </channel>
 </rss><!-- sparkle-signatures:
-edSignature: oHTSDMRpOEED6/jgAdDOHiwbQylxAQcLF5HhmaazfHNqdHVi7zGsMxwv+XiOsfskFYE8ECHLuldnVrOnqT9OCw==
-length: 1316
+edSignature: Qpa8SnW2PktpX2MVbRZ5tSv/cvWGHemXLkiuGLFpjg5H8Sy4V1Y5gkojMKF4/pt+a/uJ2iaOerlCTvIRuyaGBA==
+length: 1270
 -->
