@@ -1,0 +1,73 @@
+# The trial's stand-in for Zutto's release.yml. It builds nothing: it takes the files of
+# the real release of the same tag, attests them here, and publishes them as a prerelease,
+# so that the release tool has a real release, a real attestation, and a real signed and
+# notarized app to check. It has no secret.
+name: Release
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SOURCE: gritse/zutto
+
+jobs:
+  publish:
+    name: Publish
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Take the real release's files
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          base="https://github.com/$SOURCE/releases/download/$GITHUB_REF_NAME"
+
+          mkdir -p dist
+
+          for name in "Zutto-$version.zip" \
+            "zutto-session-$version-linux-x86_64.gz" \
+            "zutto-session-$version-linux-aarch64.gz"; do
+            curl -fsSL --retry 3 -o "dist/$name" "$base/$name"
+          done
+
+          curl -fsSL --retry 3 -o real-sums.txt "$base/SHA256SUMS"
+          (cd dist && sha256sum --check --strict ../real-sums.txt)
+          (cd dist && sha256sum * > SHA256SUMS)
+
+          cp dist/SHA256SUMS subjects.txt
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Attest them here
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-checksums: subjects.txt
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<NOTES
+          Built from ${GITHUB_SHA} by [this run](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). A trial: these are the files of ${SOURCE} ${GITHUB_REF_NAME}.
+          NOTES
+
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --prerelease \
+            --title "Zutto $VERSION" \
+            --notes-file notes.md
